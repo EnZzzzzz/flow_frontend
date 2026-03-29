@@ -1,0 +1,254 @@
+/**
+ * 设计 Token - 明亮现代主题
+ * 与暗色 ComfyUI 形成对比，采用浅色调
+ */
+
+:root {
+  /* 表面颜色 - 明亮层次 */
+  --color-bg-app: #f4f5f7;
+  --color-bg-canvas: #eef0f3;
+  --color-bg-canvas-grid: #e2e5eb;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f8f9fa;
+  --color-surface-active: #f0f2f5;
+
+  /* 边框 */
+  --color-border: #e2e5eb;
+  --color-border-strong: #d1d5db;
+  --color-divider: #eaecf0;
+
+  /* 文字颜色 */
+  --color-text: #14161a;
+  --color-text-secondary: #3d4149;
+  --color-text-muted: #5f6673;
+  --color-text-placeholder: #9ca3af;
+
+  /* 强调色 - 蓝色系 */
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-soft: rgba(37, 99, 235, 0.08);
+  --color-accent-soft-hover: rgba(37, 99, 235, 0.12);
+
+  /* 节点类型颜色 - 低饱和度 */
+  --color-node-default: #6b7280;
+  --color-node-input: #10b981;
+  --color-node-output: #f59e0b;
+  --color-node-processing: #8b5cf6;
+  --color-node-conditioning: #ec4899;
+  --color-node-latent: #06b6d4;
+  --color-node-image: #84cc16;
+
+  /* 状态颜色 */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* 连线和端口 */
+  --color-edge: #9ca3af;
+  --color-edge-active: #2563eb;
+  --color-handle: #d1d5db;
+  --color-handle-connected: #2563eb;
+  --color-handle-border: #ffffff;
+
+  /* 节点样式 */
+  --radius-node: 10px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 阴影 */
+  --shadow-node: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-node-hover: 0 2px 6px rgba(15, 23, 42, 0.12), 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-dropdown: 0 4px 12px rgba(15, 23, 42, 0.12);
+  --shadow-toolbar: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* 字体 */
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* 字体大小 */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+
+  /* 字重 */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* 行高 */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* 过渡 */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* 画布 */
+  --canvas-grid-size: 20px;
+  --canvas-grid-dot-size: 1px;
+}
+
+/* 全局样式重置 */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* React Flow 样式覆盖 */
+.react-flow {
+  --xy-edge-stroke: var(--color-edge);
+  --xy-edge-stroke-width: 2;
+  --xy-edge-stroke-selected: var(--color-accent);
+  --xy-connectionline-stroke: var(--color-accent);
+  --xy-connectionline-stroke-width: 2;
+  --xy-handle-background: var(--color-handle);
+  --xy-handle-border-color: var(--color-handle-border);
+  --xy-handle-border-width: 2;
+  --xy-minimap-background-color: var(--color-surface);
+  --xy-minimap-mask-background-color: rgba(0, 0, 0, 0.1);
+  --xy-minimap-mask-stroke-color: var(--color-border-strong);
+  --xy-minimap-node-background-color: var(--color-node-default);
+  --xy-minimap-node-stroke-color: transparent;
+  --xy-background-color: var(--color-bg-canvas);
+  --xy-background-pattern-color: var(--color-bg-canvas-grid);
+}
+
+.react-flow__container {
+  background-color: var(--color-bg-canvas);
+}
+
+.react-flow__background {
+  background-color: var(--color-bg-canvas);
+}
+
+.react-flow__node {
+  transition: box-shadow var(--transition-fast);
+}
+
+.react-flow__node.selected {
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--color-handle-border);
+  background-color: var(--color-handle);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.2);
+}
+
+.react-flow__handle.connected {
+  background-color: var(--color-handle-connected);
+}
+
+.react-flow__handle-left {
+  left: -5px;
+}
+
+.react-flow__handle-right {
+  right: -5px;
+}
+
+.react-flow__edge-path {
+  stroke: var(--color-edge);
+  stroke-width: 2;
+  transition: stroke var(--transition-fast);
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--color-accent);
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--color-accent);
+}
+
+.react-flow__minimap {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+}
+
+.react-flow__controls {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast);
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-placeholder);
+}
+
+/* 选中文字 */
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}

@@ -1,0 +1,37 @@
+/* 文件导入样式 */
+
+.file-import-input {
+  display: none;
+}
+
+.file-import-trigger {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.file-import-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 8px 14px;
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.file-import-button:hover {
+  background: var(--color-accent-hover);
+}
+
+.file-import-button:active {
+  transform: translateY(1px);
+}
+
+.file-import-button svg {
+  flex-shrink: 0;
+}
